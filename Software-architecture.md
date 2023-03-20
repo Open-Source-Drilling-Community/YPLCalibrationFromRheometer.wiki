@@ -1,5 +1,7 @@
 # Software layout (detailed)
 
+```bash
+
 YPLCalibrationFromRheometer/
 │
 ├── Model/
@@ -32,3 +34,5 @@ YPLCalibrationFromRheometer/
     ├── all consumer apps (for instance WebApp.Client) should preferentially depend on ModelClientShared
     │   └── rather than on Model (loose coupling between microservices principle)
     └── .NET Core 3.1
+
+```
