@@ -5,14 +5,19 @@
 YPLCalibrationFromRheometer/
 │
 ├── Model/
-│   ├── data model (RheometerMeasurement, Rheogram, YPLModel, YPLCalibration, YPLCorrection)
-│   ├── associated calculations (correct rheograms, calibrate rheograms against the YPL model)
+│   ├── data model
+│   │   └── RheometerMeasurement, Rheogram, YPLModel, YPLCalibration, YPLCorrection
+│   ├── associated calculations
+│   │   └── correct rheograms, calibrate rheograms against the YPL model
 │   └── .NET Core 3.1
 ├── Service/
-│   ├── microservice API (simple CRUD operations to respect single responsibility principle)
-│   ├── API definition = controllers (Rheograms, YPLCalibrations, YplCorrections and UnitChoiceSets)
-│   ├── API logic implementation = managers (handling access to database)
-│   └── data persisted into SQLite database embedded into the docker container (design principle of microservices)
+│   ├── microservice API
+│   │   └── simple CRUD operations to respect single responsibility principle
+│   ├── API definition
+│   │   └── controllers for Rheograms, YPLCalibrations, YplCorrections and UnitChoiceSets
+│   ├── API logic implementation
+│   │   └── managers handling access to database
+│   ├── data persisted into SQLite database embedded into the docker container (decentralization principle of microservices)
 │   └── .NET Core 3.1
 ├── WebApp.Client/
 │   ├── simple dotnet blazor-based webapp to check-for and use microservice
@@ -29,7 +34,7 @@ YPLCalibrationFromRheometer/
 │   └── .NET Core 3.1
 └── ModelClientShared (.NET Core 3.1)
     ├── POCO version of the data model
-    │   └── automatically generated from the json schema Service/wwwroot/YPLCalibrationFromRheometer/json-schemas/YPLCalibration.txt
+    │   └── auto-generated from json schema Service/wwwroot/YPLCalibrationFromRheometer/json-schemas/YPLCalibration.txt
     ├── only contains data classes (no methods or algorithms)
     ├── all consumer apps (for instance WebApp.Client) should preferentially depend on ModelClientShared
     │   └── rather than on Model (loose coupling between microservices principle)
